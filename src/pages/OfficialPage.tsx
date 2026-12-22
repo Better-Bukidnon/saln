@@ -1,6 +1,7 @@
-import { Effect } from '@animate-ui/react/primitives/effects/effect'
 import { Link, useParams } from 'react-router'
 import { LEVEL_VARIANT } from '../components/OfficialCard'
+import PageMasthead from '../components/layout/PageMasthead'
+import { ProfilePortrait } from '../components/OfficialPortrait'
 import LazySalnChart from '../components/LazySalnChart'
 import SalnCards from '../components/SalnCards'
 import UnverifiedBadge from '../components/UnverifiedBadge'
@@ -36,7 +37,7 @@ export default function OfficialPage() {
   const backLink = 'inline-flex min-h-11 items-center rounded-lg type-button text-primary-600 hover:text-primary-800'
   if (!o) {
     return (
-      <Card>
+      <Card className="page-container my-6">
         <h2 className="type-section-title text-gray-900">{t('notFound')}</h2>
         <p className="mt-2 text-gray-700">{t('notFoundBody')}</p>
         <Link to="/" className={`${backLink} mt-2 underline underline-offset-2`}>
@@ -53,13 +54,36 @@ export default function OfficialPage() {
   const latest = latestSaln(saln)
   const series = saln ? chartSeries(saln) : null
   return (
-    <div className="space-y-4 sm:space-y-6">
-      <p>
-        <Link to="/" className={backLink}>
-          <span aria-hidden="true">&larr;&nbsp;</span>
-          {t('back')}
-        </Link>
-      </p>
+    <>
+      <PageMasthead
+        title={o.name}
+        before={
+          <p>
+            <Link to="/" className="inline-flex min-h-11 items-center type-button text-white underline underline-offset-4">
+              {t('back')}
+            </Link>
+          </p>
+        }
+        aside={<ProfilePortrait official={o} />}
+      >
+        <p className="mt-2 type-lead text-white/90">
+          {current.position}, {location(data.geo, current, t)}
+        </p>
+        <Badge variant={LEVEL_VARIANT[current.level]} size="md" className="mt-3" data-testid="level-badge">
+          {t(`levels.${current.level}`)}
+        </Badge>
+        <dl className="mt-5 grid max-w-xl grid-cols-2 gap-x-6 gap-y-3">
+          <div data-testid="stat-records">
+            <dt className="type-eyebrow text-white/85">{t('statRecords')}</dt>
+            <dd className="type-stat">{saln?.length ?? 0}</dd>
+          </div>
+          <div data-testid="stat-latest">
+            <dt className="type-eyebrow text-white/85">{t('statLatestYear')}</dt>
+            <dd className="type-stat">{latest ? latest.year : '\u2014'}</dd>
+          </div>
+        </dl>
+      </PageMasthead>
+      <div className="page-container space-y-4 py-5 sm:space-y-6 md:py-7">
       {o.sample && (
         <p
           data-testid="sample-banner"
@@ -68,33 +92,11 @@ export default function OfficialPage() {
           {o.sample.notice}
         </p>
       )}
-      <Effect asChild fade slide={{ direction: 'up', offset: 16 }}>
-<Card>
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="type-entity-title text-gray-900">{o.name}</h2>
-            <p className="mt-1 type-body text-gray-700">
-              {current.position}, {location(data.geo, current, t)}
-            </p>
-          </div>
-          <Badge variant={LEVEL_VARIANT[current.level]} size="md" data-testid="level-badge">
-            {t(`levels.${current.level}`)}
-          </Badge>
-        </div>
-        <dl className="mt-4 grid grid-cols-2 gap-3 sm:max-w-md">
-          <div className="flex flex-col rounded-lg bg-primary-50 p-3 text-center" data-testid="stat-records">
-            <dt className="order-2 type-meta text-primary-800">{t('statRecords')}</dt>
-            <dd className="order-1 type-stat text-primary-900">{saln?.length ?? 0}</dd>
-          </div>
-          <div className="flex flex-col rounded-lg bg-primary-50 p-3 text-center" data-testid="stat-latest">
-            <dt className="order-2 type-meta text-primary-800">{t('statLatestYear')}</dt>
-            <dd className="order-1 type-stat text-primary-900">{latest ? latest.year : '\u2014'}</dd>
-          </div>
-        </dl>
-        <h3 className="mb-2 mt-5 type-group-title text-gray-900">{t('termsHeading')}</h3>
+      <Card>
+        <h3 className="mb-2 type-group-title text-gray-900">{t('termsHeading')}</h3>
         <ul aria-label={t('termsHeading')} className="space-y-2">
           {terms.map((term) => (
-            <li key={term.id} className="rounded-lg bg-gray-50 px-3 py-2 type-body-sm text-gray-800">
+            <li key={term.id} className="border-l-2 border-primary-500 bg-paper-2 px-3 py-2 type-body-sm text-gray-800">
               <strong>{term.position}</strong>, {location(data.geo, term, t)}.{' '}
               {t('termRange', { start: term.termStart, end: term.termEnd ?? t('present') })}{' '}
               {!term.rosterVerified && <UnverifiedBadge />}
@@ -102,7 +104,6 @@ export default function OfficialPage() {
           ))}
         </ul>
       </Card>
-</Effect>
       <section aria-labelledby="saln-records-heading" className="space-y-4 sm:space-y-6">
         <div>
           <h3 id="saln-records-heading" className="type-section-title text-gray-900">{t('salnHeading')}</h3>
@@ -137,6 +138,7 @@ export default function OfficialPage() {
           </Card>
         )}
       </section>
-    </div>
+      </div>
+    </>
   )
 }

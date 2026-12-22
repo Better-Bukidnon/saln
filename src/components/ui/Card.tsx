@@ -10,10 +10,10 @@ export function Card({
   className = '',
   ...props
 }: HTMLAttributes<HTMLDivElement> & { hoverable?: boolean; padding?: Padding }) {
-  const hover = hoverable ? 'hover:border-gray-300 hover:bg-surface-alt hover:shadow-md motion-safe:hover:-translate-y-0.5' : ''
+  const hover = hoverable ? 'hover:border-primary-500' : ''
   return (
     <div
-      className={`rounded-lg border border-gray-200 bg-white shadow-sm transition-all duration-200 ${hover} ${paddings[padding]} ${className}`}
+      className={`rounded-lg border border-rule bg-white shadow-sm transition-all duration-200 ${hover} ${paddings[padding]} ${className}`}
       {...props}
     />
   )

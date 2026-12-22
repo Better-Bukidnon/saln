@@ -10,7 +10,7 @@ import { useT } from './lib/i18n'
 export default function App() {
   const t = useT()
   return (
-    <div className="flex min-h-screen flex-col bg-surface-alt text-ink">
+    <div className="flex min-h-screen flex-col bg-white text-ink">
       <a
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-medium focus:text-primary-600"
         href="#main"
@@ -18,7 +18,7 @@ export default function App() {
         {t('skipToContent')}
       </a>
       <Header />
-      <main id="main" className="container mx-auto flex-1 px-3 py-4 sm:px-4 sm:py-6 lg:px-8">
+      <main id="main" className="flex-1">
         <Routes>
           <Route path="/" element={<OfficialsPage />} />
           <Route path="/official/:id" element={<OfficialPage />} />

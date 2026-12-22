@@ -5,6 +5,20 @@ import portalConfig from '../../portal.config'
 export type Lang = 'en' | 'fil' | 'ceb'
 
 const en: Record<string, string> = {
+  salnLong: 'Statements of Assets, Liabilities and Net Worth',
+  'reportingYears.one': 'Reporting year {from}',
+  'reportingYears.other': 'Reporting years {from}–{to}',
+  volunteerProject: 'A volunteer project by',
+  navBudget: 'Budget',
+  featuredHeading: 'Provincial leadership',
+  directoryTitle: 'Officials directory',
+  coverageTitle: 'Coverage.',
+  coverageBody: 'Most officials do not have a SALN on file here yet. Figures reflect what officials declared.',
+  declaredNetWorth: 'Declared net worth',
+  portraitAlt: 'Portrait of {name}',
+  photo: 'Photo',
+  photoBy: 'by {author}',
+  photoEdited: 'Resized',
   siteTitle: 'SALN Tracker',
   docTitle: 'SALN Tracker - Bukidnon',
   language: 'Language',
@@ -215,6 +229,20 @@ const en: Record<string, string> = {
 }
 
 const fil: Record<string, string> = {
+  salnLong: 'Mga Pahayag ng Ari-arian, Pananagutan at Net Worth',
+  'reportingYears.one': 'Taon ng pag-uulat {from}',
+  'reportingYears.other': 'Mga taon ng pag-uulat {from}–{to}',
+  volunteerProject: 'Proyekto ng mga boluntaryo ng',
+  navBudget: 'Badyet',
+  featuredHeading: 'Pamunuan ng lalawigan',
+  directoryTitle: 'Direktoryo ng mga opisyal',
+  coverageTitle: 'Saklaw.',
+  coverageBody: 'Karamihan sa mga opisyal ay wala pang SALN dito. Ang mga halaga ay ayon sa idineklara ng mga opisyal.',
+  declaredNetWorth: 'Idineklarang net worth',
+  portraitAlt: 'Larawan ni {name}',
+  photo: 'Larawan',
+  photoBy: 'mula sa {author}',
+  photoEdited: 'Binago ang laki',
   siteTitle: 'SALN Tracker',
   docTitle: 'SALN Tracker - Bukidnon',
   language: 'Wika',
@@ -425,6 +453,20 @@ const fil: Record<string, string> = {
 }
 
 const ceb: Record<string, string> = {
+  salnLong: 'Mga Pahayag sa Kabtangan, Utang ug Net Worth',
+  'reportingYears.one': 'Tuig sa pagreport {from}',
+  'reportingYears.other': 'Mga tuig sa pagreport {from}–{to}',
+  volunteerProject: 'Proyekto sa mga boluntaryo sa',
+  navBudget: 'Badyet',
+  featuredHeading: 'Pangulo sa lalawigan',
+  directoryTitle: 'Direktoryo sa mga opisyal',
+  coverageTitle: 'Sakop.',
+  coverageBody: 'Kadaghanan sa mga opisyal wala pay SALN dinhi. Ang mga kantidad sumala sa gideklarar sa mga opisyal.',
+  declaredNetWorth: 'Gideklarar nga net worth',
+  portraitAlt: 'Hulagway ni {name}',
+  photo: 'Hulagway',
+  photoBy: 'gikan sa {author}',
+  photoEdited: 'Giusab ang gidak-on',
   siteTitle: 'SALN Tracker',
   docTitle: 'SALN Tracker - Bukidnon',
   language: 'Pinulongan',

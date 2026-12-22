@@ -14,7 +14,7 @@ const DIRS: Dir[] = ['asc', 'desc']
 
 const icon = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
 const pillCls =
-  'inline-flex items-center gap-1 rounded-full border border-gray-300 bg-white py-1 pl-3 pr-1 type-badge text-gray-800 shadow-xs'
+  'inline-flex items-center gap-1 border border-gray-300 bg-white py-1 pl-3 pr-1 type-badge text-gray-800 shadow-xs'
 
 interface Option {
   value: string
@@ -51,7 +51,7 @@ function PillSelect({
       : 'border-gray-500 bg-white text-gray-800 hover:border-gray-700'
   return (
     <div
-      className={`relative inline-flex h-11 max-w-full items-center gap-1.5 rounded-full border px-4 type-label shadow-xs transition-colors has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-offset-2 has-[select:focus-visible]:outline-primary-500 md:h-9 ${tone}`}
+      className={`relative inline-flex h-11 max-w-full items-center gap-1.5 border px-4 type-label shadow-xs transition-colors has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-offset-2 has-[select:focus-visible]:outline-primary-500 md:h-9 ${tone}`}
       data-testid="filter-pill-select"
       data-filled={filled ? 'true' : 'false'}
     >
@@ -68,7 +68,7 @@ function PillSelect({
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(e.target.value)}
-        className="absolute -inset-px h-[calc(100%+2px)] w-[calc(100%+2px)] cursor-pointer appearance-none rounded-full opacity-0 type-control disabled:cursor-not-allowed"
+        className="absolute -inset-px h-[calc(100%+2px)] w-[calc(100%+2px)] cursor-pointer appearance-none opacity-0 type-control disabled:cursor-not-allowed"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>
@@ -127,7 +127,7 @@ export default function FilterBar({
             type="search"
             aria-label={t('search')}
             placeholder={t('search')}
-            className="block h-11 w-full rounded-full border border-gray-500 bg-gray-50 pl-11 pr-4 type-control text-ink shadow-xs transition-colors placeholder:text-gray-600 hover:border-gray-700"
+            className="block h-11 w-full border border-gray-500 bg-gray-50 pl-11 pr-4 type-control text-ink shadow-xs transition-colors placeholder:text-gray-600 hover:border-gray-700"
             value={filters.q}
             onChange={(e) => onChange({ ...filters, q: e.target.value }, true)} // replace: one history entry, not one per keystroke
           />
@@ -218,7 +218,7 @@ export default function FilterBar({
           className="ml-auto inline-flex min-h-11 items-center gap-2 rounded type-label text-primary-600 hover:text-primary-800 disabled:cursor-not-allowed disabled:text-gray-600 md:min-h-9"
         >
           {t('clearFilters')}
-          <span data-testid="filters-active" className={`inline-flex min-w-6 justify-center rounded-full px-2 type-badge ${active ? 'bg-primary-100 text-primary-800' : 'bg-gray-100 text-gray-700'}`}>
+          <span data-testid="filters-active" className={`inline-flex min-w-6 justify-center px-2 type-badge ${active ? 'bg-primary-100 text-primary-800' : 'bg-gray-100 text-gray-700'}`}>
             {active}
           </span>
         </button>
@@ -233,7 +233,7 @@ export default function FilterBar({
                 type="button"
                 aria-label={t('pillRemove', { label: p.label })}
                 onClick={() => onChange(p.remove(filters))}
-                className="relative inline-flex h-7 w-7 items-center justify-center rounded-full text-gray-700 transition-colors before:absolute before:-inset-2 before:content-[''] hover:bg-gray-100 hover:text-gray-900"
+                className="relative inline-flex h-7 w-7 items-center justify-center text-gray-700 transition-colors before:absolute before:-inset-2 before:content-[''] hover:bg-gray-100 hover:text-gray-900"
               >
                 <svg {...icon} width={14} height={14}>
                   <path d="M18 6 6 18M6 6l12 12" />
@@ -241,7 +241,7 @@ export default function FilterBar({
               </button>
             </span>
           ))}
-          <button type="button" onClick={clear} className="inline-flex h-11 items-center rounded-full bg-accent-100 px-3 type-badge text-accent-800 transition-colors hover:bg-accent-200 md:h-9">
+          <button type="button" onClick={clear} className="inline-flex h-11 items-center bg-accent-100 px-3 type-badge text-accent-800 transition-colors hover:bg-accent-200 md:h-9">
             {t('clearAll')}
           </button>
         </div>

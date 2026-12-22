@@ -25,7 +25,7 @@ export function Badge({
 }: HTMLAttributes<HTMLSpanElement> & { variant?: BadgeVariant; size?: Size }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center ${variants[variant]} ${sizes[size]} ${className}`}
       {...props}
     />
   )

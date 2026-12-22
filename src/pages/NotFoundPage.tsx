@@ -6,7 +6,7 @@ export default function NotFoundPage() {
   const t = useT()
   useDocTitle('title.notFound')
   return (
-    <Card data-testid="not-found-page">
+    <Card data-testid="not-found-page" className="page-container my-6">
       <h2 className="type-section-title text-gray-900">{t('notFoundPage.title')}</h2>
       <p className="mt-2 type-body text-gray-700">{t('notFoundPage.body')}</p>
       <Link
