@@ -8,6 +8,7 @@ const portalConfig = {
   repoUrl,
   submitUrl: `${repoUrl}/issues/new?template=submit-saln.yml`,
   mainSiteUrl: 'https://betterbukidnon.org',
+  budgetUrl: 'https://budget.betterbukidnon.org/',
   volunteerEmail: 'volunteer@betterbukidnon.org',
   hashtags: '#OpenSALN #PublicSALNNow',
   // Footer links

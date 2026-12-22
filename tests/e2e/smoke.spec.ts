@@ -133,3 +133,20 @@ test('the production build contains no demo or sample data', async () => {
     expect(f).not.toContain('example.com/sample-saln')
   }
 })
+
+test('featured governor and vice governor, and real portraits with a credit on the profile', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByTestId('featured').getByRole('heading', { level: 3 })).toHaveCount(2)
+  const photos = page.locator('[data-group="house"]').getByTestId('portrait-photo')
+  await expect(photos).toHaveCount(4)
+  for (const img of await photos.all()) {
+    await img.scrollIntoViewIfNeeded()
+    await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0)
+  }
+  // any filter hides the featured row, so only matching officials are listed
+  await page.goto('/?level=barangay')
+  await expect(page.getByTestId('featured')).toHaveCount(0)
+  await page.goto('/official/audrey-zubiri')
+  await expect(page.getByRole('img', { name: 'Portrait of Audrey Zubiri' })).toBeVisible()
+  await expect(page.getByTestId('photo-credit').getByRole('link', { name: 'Photo' })).toHaveAttribute('href', /^https:\/\/commons\.wikimedia\.org\//)
+})

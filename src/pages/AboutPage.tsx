@@ -1,6 +1,6 @@
-import { Effect } from '@animate-ui/react/primitives/effects/effect'
 import type { ReactNode } from 'react'
 import HelpBanner from '../components/HelpBanner'
+import PageMasthead from '../components/layout/PageMasthead'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { useDocTitle, useT } from '../lib/i18n'
@@ -27,20 +27,12 @@ export default function AboutPage() {
   const t = useT()
   useDocTitle('title.about')
   return (
-    <div className="space-y-4 sm:space-y-6">
-      <Effect asChild fade blur={{ initialBlur: 8, blur: 0 }} slide={{ direction: 'up', offset: 28 }} transition={{ type: 'spring', stiffness: 90, damping: 18 }}>
-<section className="overflow-hidden rounded-lg bg-linear-to-br from-primary-500 to-primary-700 text-white shadow-md">
-        <div className="px-4 py-6 text-center sm:px-6 sm:py-8">
-          <h2 data-testid="about-hero-title" className="mb-3 type-page-title sm:mb-4">
-            {t('aboutHeading')}
-          </h2>
-          <p className="mx-auto mb-5 max-w-2xl type-lead text-white">{t('aboutBody')}</p>
-          <p className="inline-block rounded-lg border border-white/30 bg-white/10 px-4 py-2 type-meta text-accent-300">
-            {portalConfig.hashtags}
-          </p>
-        </div>
-      </section>
-</Effect>
+    <>
+      <PageMasthead title={t('aboutHeading')} titleTestId="about-hero-title">
+        <p className="mt-2 max-w-3xl type-lead text-white md:mt-3.5">{t('aboutBody')}</p>
+        <p className="mt-3 type-meta text-accent-300">{portalConfig.hashtags}</p>
+      </PageMasthead>
+      <div className="page-container space-y-4 py-5 sm:space-y-6 md:py-7">
 
       <HelpBanner />
 
@@ -63,7 +55,7 @@ export default function AboutPage() {
 
       <Section id="about-data" title={t('aboutDataTitle')}>
         <div data-testid="about-important" className="rounded-lg border-2 border-accent-700 bg-accent-50 p-4">
-          <p className="mb-1 inline-block rounded-full bg-accent-700 px-2.5 py-0.5 type-badge uppercase tracking-wide text-white">
+          <p className="mb-1 inline-block bg-accent-700 px-2.5 py-0.5 type-badge uppercase tracking-wide text-white">
             {t('aboutImportant')}
           </p>
           <p className="type-body text-gray-900">{t('aboutDataBody')}</p>
@@ -116,6 +108,7 @@ export default function AboutPage() {
           <strong className="text-primary-700">{portalConfig.hashtags} #TransparencyPH</strong>
         </p>
       </Section>
-    </div>
+      </div>
+    </>
   )
 }

@@ -23,17 +23,17 @@ const heading = 'mb-5 type-footer-heading text-white/65'
 const link =
   'inline-flex min-h-11 items-center rounded type-footer-text text-white/80 transition-colors hover:text-white hover:underline lg:min-h-6'
 const social =
-  'inline-flex h-11 w-11 items-center justify-center rounded-[10px] bg-white/10 text-white/80 transition-all hover:-translate-y-0.5 hover:bg-primary-500 hover:text-white motion-reduce:hover:translate-y-0 lg:h-10 lg:w-10'
+  'inline-flex h-11 w-11 items-center justify-center bg-white/10 text-white/80 transition-all hover:bg-primary-500 hover:text-white lg:h-10 lg:w-10'
 const pill =
-  'inline-flex min-h-11 items-center gap-2 rounded-full bg-white/5 px-4 py-2 type-footer-text text-white/80 transition-colors hover:bg-white/10 hover:text-white'
+  'inline-flex min-h-11 items-center gap-2 bg-white/5 px-4 py-2 type-footer-text text-white/80 transition-colors hover:bg-white/10 hover:text-white'
 const credit = 'rounded type-meta text-white/85 underline underline-offset-2 hover:text-white'
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
 
 export default function Footer() {
   const t = useT()
   return (
-    <footer className="mt-12 bg-linear-to-b from-ink to-ink-deep text-white sm:mt-16">
-      <div className="container mx-auto px-3 sm:px-4 lg:px-8">
+    <footer className="mt-12 bg-primary-900 text-white sm:mt-16">
+      <div className="page-container">
         <div className="grid grid-cols-1 gap-8 border-b border-white/10 pb-8 pt-10 text-center sm:grid-cols-2 sm:gap-10 sm:text-left lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-12 lg:pb-10 lg:pt-[60px]">
           <section className="flex flex-col items-center sm:col-span-2 sm:items-start lg:col-span-1 lg:max-w-xs" data-testid="footer-brand">
             <img src="/logo-white.svg" alt={t('logoAlt')} className="mb-4 h-14 w-auto" />

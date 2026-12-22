@@ -1,9 +1,23 @@
 @import "tailwindcss" source("../");
 
-/* Theme tokens follow the SALN Tracker PH design system (MIT). */
+/* Layout and component styles follow SALN Tracker PH (MIT): square corners, ruled borders, flat navy bands. */
 @theme {
-  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-display: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Menlo, monospace;
+
+  /* Square corners */
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+
+  /* Ruled surfaces */
+  --color-rule: #dbe3ef;
+  --color-rule-strong: #9fb2cc;
+  --color-paper-2: #f4f7fc;
+  --color-gold: #c69d4c;
+  --color-gold-light: #f3c779;
 
   /* BetterBukidnon main-site palette: primary #0032a0, primary-dark #002170, accent #f77f00,
      danger #d62828; scales are derived around those anchors. */
@@ -50,10 +64,10 @@
   --color-ink-deep: #111111;
   --color-surface-alt: #f8f9fa;
 
-  /* Main-site shadows (override Tailwind's shadow-sm / shadow-md) */
-  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
-  /* Spotify-style elevation: heavier, softer-edged lifts (card hover / floating panels). */
-  --shadow-md: 0 8px 8px rgba(0, 0, 0, 0.12);
+  /* Flat surfaces; only floating menus keep a shadow. */
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.28);
 
   --animate-fade-in: fade-in 0.5s ease-out;
@@ -79,7 +93,29 @@
   padding-right: 2.5rem;
 }
 
+/* Full-bleed bands and page content share one measure. */
+@utility page-container {
+  width: calc(100% - 2rem);
+  max-width: 84rem;
+  margin-inline: auto;
+  @media (min-width: 48rem) { width: calc(100% - 3rem); }
+  @media (min-width: 80rem) { width: calc(100% - 4rem); }
+}
+@utility official-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  padding: 1px 0 0 1px; /* cards overlap by 1px so neighbours share one rule */
+  @media (min-width: 48rem) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+}
+
 @layer base {
+  html {
+    @media (min-width: 64rem) { scroll-padding-top: 9.5rem; }
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
   body {
     overflow-wrap: anywhere;
   }
@@ -110,13 +146,12 @@ footer :focus-visible {
 
 /* ---------------------------------------------------------------------------------------------
    Type scale. ONE definition per role, taken from the root page (and the live saln.bettergov.ph
-   root, commit 21bda99). Components use these utilities instead of ad-hoc text-* / font-* classes
-   (tests/unit/typography.test.ts enforces that). Figtree variable (the closest free match to Spotify's Circular) is inherited by every element,
-   including form controls and SVG text. Format: mobile, then the sm (640px) step.
+   root). Components use these utilities instead of ad-hoc text-* / font-* classes
+   (tests/unit/typography.test.ts enforces that). Headings and figures use Figtree, body text Inter, eyebrows
+   and labels JetBrains Mono. Format: mobile, then the sm (640px) step.
    --------------------------------------------------------------------------------------------- */
-@utility type-page-title { /* hero h2: 24/30 -> 36/40, bold, tight */
-  font-size: 1.5rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em;
-  @media (min-width: 40rem) { font-size: 2rem; line-height: 2.25rem; }
+@utility type-page-title { /* masthead title: 24 -> 44, bold, tight */
+  font-size: clamp(1.5rem, 3.6vw, 2.75rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em;
 }
 @utility type-entity-title { /* profile name: 20/25 -> 24/32 -> 30/36 */
   font-size: 1.25rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.025em;
@@ -159,22 +194,33 @@ footer :focus-visible {
   @media (min-width: 48rem) { font-size: 0.875rem; line-height: 1.25rem; }
 }
 @utility type-button { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; letter-spacing: -0.025em; }
-@utility type-button-pill { /* pill button label: bold, uppercase, wide tracking */
-  font-size: 0.8125rem; line-height: 1rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+@utility type-button-pill { /* button label */
+  font-size: 0.875rem; line-height: 1.25rem; font-weight: 500;
 }
 @utility type-badge { font-size: 0.75rem; line-height: 1rem; font-weight: 700; }
+@utility type-eyebrow { /* small uppercase mono label */
+  font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1.125rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+}
+@utility type-amount { font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+@utility type-initials { font-family: var(--font-display); font-size: 2.25rem; line-height: 1; font-weight: 700; }
+@utility type-featured-name { /* governor / vice governor names */
+  font-size: 1.375rem; line-height: 1.08; font-weight: 700; letter-spacing: -0.025em;
+  @media (min-width: 64rem) { font-size: 1.75rem; }
+}
 @utility type-badge-lg { font-size: 0.875rem; line-height: 1.25rem; font-weight: 700; }
 @utility type-stat { /* big stat numbers: 20/28 -> 24/32, tabular */
+  font-family: var(--font-display);
   font-size: 1.25rem; line-height: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums;
   @media (min-width: 40rem) { font-size: 1.5rem; line-height: 2rem; }
 }
 @utility type-figure { /* money figures on cards: 16/20 -> 20/28, tabular */
+  font-family: var(--font-display);
   font-size: 1rem; line-height: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums;
   @media (min-width: 40rem) { font-size: 1.25rem; line-height: 1.75rem; }
 }
-@utility type-nav { font-size: 0.75rem; line-height: 1rem; font-weight: 600; @media (min-width: 40rem) { font-size: 0.875rem; line-height: 1.25rem; } }
-@utility type-footer-heading { font-size: 0.8125rem; line-height: 1.25rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+@utility type-nav { font-family: var(--font-display); font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+@utility type-footer-heading { font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1.25rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
 @utility type-footer-text { font-size: 0.8125rem; line-height: 1.25rem; font-weight: 400; }
 @utility type-chart-label { font-size: 11px; line-height: 1; font-weight: 400; }
 @utility type-chart-value { font-size: 11px; line-height: 1; font-weight: 700; }
-@utility type-header-title { font-size: 1rem; line-height: 1.5rem; font-weight: 700; letter-spacing: -0.025em; @media (min-width: 40rem) { font-size: 1.25rem; line-height: 1.75rem; } }
+@utility type-header-title { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.125rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }

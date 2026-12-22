@@ -1,11 +1,12 @@
-import { Effect } from '@animate-ui/react/primitives/effects/effect'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router'
 import HelpBanner from '../components/HelpBanner'
 import FilterBar from '../components/FilterBar'
+import { FeaturedCard } from '../components/OfficialCard'
 import OfficialGroupSection from '../components/OfficialGroupSection'
+import PageMasthead from '../components/layout/PageMasthead'
 import { loadAll } from '../lib/data'
-import { filterOfficials, parseFilters, serializeFilters, sortOfficials } from '../lib/filter'
+import { filterOfficials, isFormer, parseFilters, serializeFilters, sortOfficials } from '../lib/filter'
 import type { Filters } from '../lib/filter'
 import { groupOfficials } from '../lib/group'
 import type { OfficialGroup } from '../lib/group'
@@ -15,6 +16,14 @@ import { Badge } from '../components/ui/Badge'
 import { Card } from '../components/ui/Card'
 
 const data = loadAll()
+const years = [...data.salnByPerson.values()].flat().map((r) => r.year)
+const [firstYear, lastYear] = [Math.min(...years), Math.max(...years)]
+
+/** The sitting governor and vice governor (a post counts once), for the row above the directory. */
+function provincialHeads(today: Date) {
+  const sitting = data.officials.filter((o) => o.level === 'province' && !isFormer(o, today))
+  return [/^governor$/i, /^vice[ -]governor$/i].flatMap((re) => sitting.find((o) => re.test(o.position.trim())) ?? [])
+}
 
 export default function OfficialsPage() {
   const t = useT()
@@ -36,33 +45,53 @@ export default function OfficialsPage() {
   const autoOpen = Boolean(filters.lgu || filters.barangay || filters.q.trim() || filters.level)
   const onChange = (next: Filters, replace = false) => setParams(serializeFilters(next), { replace })
 
+  // The featured row belongs to the unfiltered front page; with any filter on, only the results show.
+  const featured = params.size === 0 ? provincialHeads(new Date()) : []
+
   return (
-    <div className="space-y-4 sm:space-y-6">
-      <Effect asChild fade blur={{ initialBlur: 8, blur: 0 }} slide={{ direction: 'up', offset: 28 }} transition={{ type: 'spring', stiffness: 90, damping: 18 }}>
-<section className="overflow-hidden rounded-lg bg-linear-to-br from-primary-500 to-primary-700 text-white shadow-md">
-        <div className="px-4 py-6 text-center sm:px-6 sm:py-8">
-          <h2 data-testid="hero-title" className="mb-3 type-page-title sm:mb-4">
-            {t('heroTitle')}
-          </h2>
-          <p className="mx-auto mb-2 max-w-2xl type-lead text-white">{t('heroPurpose')}</p>
-          <p data-testid="hero-summary" className="mx-auto mb-5 max-w-2xl type-body text-white">
-            {t('heroSummary')}
-          </p>
-          <p data-testid="hero-hashtags" className="inline-block rounded-lg border border-white/30 bg-white/10 px-4 py-2 type-meta text-accent-300">
-            {portalConfig.hashtags}
-          </p>
-        </div>
-      </section>
-</Effect>
-      <HelpBanner />
-      <Effect asChild fade slide={{ direction: 'up', offset: 24 }} delay={150}>
-        <Card padding="sm" className="sm:p-6">
-          <FilterBar geo={data.geo} filters={filters} onChange={onChange} />
-        </Card>
-      </Effect>
-      <p id="results-status" tabIndex={-1} className="type-meta font-semibold text-gray-700" role="status">
+    <>
+      <PageMasthead
+        title={t('heroTitle')}
+        titleTestId="hero-title"
+        contextRight={
+          years.length > 0 &&
+          (firstYear === lastYear
+            ? t('reportingYears.one', { from: firstYear })
+            : t('reportingYears.other', { from: firstYear, to: lastYear }))
+        }
+      >
+        <p className="mt-2 max-w-3xl type-lead text-white md:mt-3.5">{t('heroPurpose')}</p>
+        <p data-testid="hero-summary" className="mt-1 max-w-3xl type-body text-white/85">
+          {t('heroSummary')}
+        </p>
+        <p data-testid="hero-hashtags" className="mt-3 type-meta text-accent-300">
+          {portalConfig.hashtags}
+        </p>
+      </PageMasthead>
+      <div className="page-container space-y-6 py-5 md:py-7">
+      {featured.length > 0 && (
+        <section aria-label={t('featuredHeading')} data-testid="featured">
+          <ul className="grid gap-3 md:gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-6">
+            {featured.map((o, i) => (
+              <FeaturedCard key={o.id} official={o} saln={data.salnByPerson.get(o.personId)} lead={i === 0} />
+            ))}
+          </ul>
+        </section>
+      )}
+      <p className="border border-l-4 border-rule-strong border-l-primary-500 bg-paper-2 px-4 py-3 type-body-sm text-gray-800 md:px-5">
+        <strong>{t('coverageTitle')}</strong> {t('coverageBody')}
+      </p>
+      <section aria-labelledby="directory-heading" className="border border-rule bg-white">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-3 py-3 md:px-5 md:py-4">
+          <h2 id="directory-heading" className="type-group-title text-gray-900">{t('directoryTitle')}</h2>
+          <p id="results-status" tabIndex={-1} className="type-meta font-semibold text-gray-700" role="status">
         {shown.length === 1 ? t('resultCount.one') : t('resultCount.other', { n: shown.length })}
       </p>
+        </div>
+        <div className="border-t border-rule bg-paper-2 px-3 py-3 md:px-5 md:py-4">
+          <FilterBar geo={data.geo} filters={filters} onChange={onChange} />
+        </div>
+      </section>
       {shown.length === 0 ? (
         <Card>
           <p className="text-gray-700">{t('noResults')}</p>
@@ -73,7 +102,9 @@ export default function OfficialsPage() {
           <GroupSet title={t('formerHeading')} id="former" groups={grouped.former} former autoOpen={autoOpen} />
         </>
       )}
-    </div>
+      <HelpBanner />
+      </div>
+    </>
   )
 }
 
@@ -129,7 +160,7 @@ function GroupSet({
               group={g}
               geo={data.geo}
               salnByPerson={data.salnByPerson}
-              defaultOpen={autoOpen || (!former && g.kind === 'provincial')}
+              defaultOpen={autoOpen || (!former && g.kind === 'house')}
               description={single ? desc[level] : undefined}
               asHeading={single}
             />

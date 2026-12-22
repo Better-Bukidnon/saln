@@ -16,7 +16,7 @@ const WEBMAIL = [
 ] as const
 
 const item =
-  'flex min-h-11 w-full items-center rounded-full px-4 text-left type-control font-medium text-ink transition-colors hover:bg-primary-50 focus-visible:bg-primary-50'
+  'flex min-h-11 w-full items-center px-4 text-left type-control font-medium text-ink transition-colors hover:bg-primary-50 focus-visible:bg-primary-50'
 
 export default function ContactMenu({
   className,

@@ -50,9 +50,18 @@ or adapts the following third-party material.
    BetterGov.ph partner mark; it remains the property of BetterGov.ph and is
    used only to credit the partner.
 
-4. Inter variable font
-   Self-hosted through the @fontsource-variable/inter package (SIL Open Font
-   License 1.1).
+4. Fonts
+   Inter, Figtree and JetBrains Mono (variable), self-hosted through the
+   @fontsource-variable packages (each SIL Open Font License 1.1).
+
+5. Portraits of officials (public/officials/)
+   Resized WebP copies. Source, author and terms of every photo are recorded in
+   src/lib/portraits.ts and shown under the photo on the official's profile.
+   - Jose Manuel Alba, Jonathan Keith Flores, Audrey Zubiri, Laarni Roque and
+     Jose Maria Zubiri Jr.: House of Representatives of the Philippines, via
+     Wikimedia Commons; public domain in the Philippines (RA 8293, sec. 176).
+   - Azucena Huervas: City Government of Valencia, Bukidnon, via Wikimedia
+     Commons; marked CC0 1.0 there.
 
 
 ## Chart component and Recharts
