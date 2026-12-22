@@ -3,6 +3,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "saln-bukidnon",
   "compatibility_date": "2026-10-01",
+  // Required by `wrangler preview`, which Workers Builds runs for pull requests.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     // Client-side routes serve index.html.

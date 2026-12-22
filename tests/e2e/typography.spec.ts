@@ -8,7 +8,7 @@ const style = (page: Page, sel: string) =>
     return { family: s.fontFamily, size: s.fontSize, weight: s.fontWeight, line: s.lineHeight }
   })
 
-test('every sampled element on every page uses Figtree, including controls and SVG text', async ({ page }) => {
+test('every sampled element uses one of the three self-hosted families; page headings are Figtree', async ({ page }) => {
   for (const path of PAGES) {
     await page.goto(path)
     const families = await page.evaluate(() => {
@@ -16,7 +16,8 @@ test('every sampled element on every page uses Figtree, including controls and S
       for (const e of document.querySelectorAll('body, h1, h2, h3, h4, p, a, button, input, select, label, li, dt, dd, th, td, text, summary, span')) {
         if (!(e as HTMLElement).offsetParent && e.tagName !== 'text' && e.tagName !== 'BODY') continue
         const f = getComputedStyle(e).fontFamily
-        if (!/^"?Figtree/i.test(f)) out.push(`${e.tagName}: ${f}`)
+        const want = /^H[2-4]$/.test(e.tagName) && e.closest('main') ? /^"?Figtree/i : /^"?(Inter|Figtree|JetBrains Mono)/i
+        if (!want.test(f)) out.push(`${e.tagName}: ${f}`)
       }
       return out
     })
@@ -24,7 +25,7 @@ test('every sampled element on every page uses Figtree, including controls and S
   }
   await page.goto('/official/dual-gov')
   await expect(page.locator('[data-testid="saln-chart"] .recharts-bar-rectangle').first()).toBeVisible()
-  expect((await style(page, '[data-testid="saln-chart"] .recharts-cartesian-axis-tick-value')).family).toMatch(/^"?Figtree/i)
+  expect((await style(page, '[data-testid="saln-chart"] .recharts-cartesian-axis-tick-value')).family).toMatch(/^"?Inter/i)
 })
 
 test('the same role has the same size and weight on every page', async ({ page }) => {

@@ -4,13 +4,13 @@ const BAUNGON = '1001301000'
 const group = (page: import('@playwright/test').Page, key: string) => page.locator(`[data-group="${key}"]`)
 const toggle = (page: import('@playwright/test').Page, key: string) => group(page, key).getByRole('button')
 
-test('sections: Current Officials heading, Provincial Heads open by default, others collapsed', async ({ page }) => {
+test('sections: Current Officials heading, House open by default, others collapsed', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 2, name: 'Current Officials' })).toBeVisible()
   await expect(page.getByRole('heading', { level: 2, name: 'Former Officials' })).toHaveCount(0)
-  await expect(toggle(page, 'provincial')).toHaveAttribute('aria-expanded', 'true')
-  await expect(group(page, 'provincial').getByText('Test Governor').first()).toBeVisible()
-  await expect(toggle(page, 'house')).toHaveAttribute('aria-expanded', 'false')
+  await expect(toggle(page, 'house')).toHaveAttribute('aria-expanded', 'true')
+  await expect(group(page, 'house').getByText('Test Representative').first()).toBeVisible()
+  await expect(toggle(page, 'provincial')).toHaveAttribute('aria-expanded', 'false')
   await expect(page.getByText('Captain Lacolac')).toHaveCount(0)
 })
 
@@ -26,21 +26,21 @@ test('count badge text and result count agree', async ({ page }) => {
 
 test('click expands and collapses; the chevron rotates', async ({ page }) => {
   await page.goto('/')
-  const b = toggle(page, 'house')
+  const b = toggle(page, 'provincial')
   const chev = b.locator('svg')
   await b.click()
   await expect(b).toHaveAttribute('aria-expanded', 'true')
-  await expect(group(page, 'house').getByRole('link').first()).toBeVisible()
+  await expect(group(page, 'provincial').getByRole('link').first()).toBeVisible()
   await expect(chev).toHaveClass(/rotate-90/)
   await b.click()
   await expect(b).toHaveAttribute('aria-expanded', 'false')
-  await expect(group(page, 'house').getByRole('link')).toHaveCount(0)
+  await expect(group(page, 'provincial').getByRole('link')).toHaveCount(0)
 })
 
 test('keyboard: Tab reaches a group, Enter and Space toggle it, focus ring is visible', async ({ page }) => {
   await page.goto('/')
-  await toggle(page, 'provincial').focus()
-  const b = toggle(page, 'house')
+  await page.locator('#results-status').focus()
+  const b = toggle(page, 'provincial')
   for (let i = 0; i < 40 && !(await b.evaluate((e) => e === document.activeElement)); i++) await page.keyboard.press('Tab')
   await expect(b).toBeFocused()
   // the ring is drawn inset on the whole header band, so it is never clipped by the card
@@ -77,7 +77,7 @@ test('Former Officials appear when the term filter allows them', async ({ page }
 test('no horizontal overflow at 360px with groups open', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/')
-  await toggle(page, 'house').click()
+  await toggle(page, 'provincial').click()
   const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(over).toBeLessThanOrEqual(0)
 })
@@ -114,8 +114,8 @@ test('group header band encloses title, count and description, and is one colour
   const band = group(page, 'provincial').getByTestId('group-header')
   const desc = group(page, 'provincial').getByTestId('group-description')
   const bg = (l: typeof band) => l.evaluate((e) => getComputedStyle(e).backgroundColor)
-  expect(await bg(band)).toMatch(/oklch\(0\.985|rgb\(249, 250, 251\)/)
-  expect(await bg(desc)).toBe('rgba(0, 0, 0, 0)') // transparent: it sits on the band's own gray
+  expect(await bg(band)).toMatch(/rgb\(244, 247, 252\)/)
+  expect(await bg(desc)).toBe('rgba(0, 0, 0, 0)') // transparent: it sits on the band's own tint
   const [bb, db, tb] = [await band.boundingBox(), await desc.boundingBox(), await band.getByRole('button').boundingBox()]
   expect(db!.y).toBeGreaterThanOrEqual(bb!.y)
   expect(db!.y + db!.height).toBeLessThanOrEqual(bb!.y + bb!.height + 0.5) // the description box (with its bottom padding) ends inside the band
@@ -126,7 +126,7 @@ test('group header band encloses title, count and description, and is one colour
   expect(tb!.height).toBeLessThan(bb!.height)
   await desc.hover({ position: { x: 200, y: 10 }, force: true }) // over the description line, not the title row
   await page.waitForTimeout(300)
-  expect(await bg(band)).toMatch(/oklch\(0\.96|rgb\(243, 244, 246\)/)
+  expect(await bg(band)).toMatch(/rgb\(238, 243, 255\)/)
   // the focus ring is drawn on the band and sits inside the card (not clipped)
   await band.getByRole('button').focus()
   await page.keyboard.press('Shift+Tab')
@@ -315,6 +315,7 @@ test('typing in the search box replaces history instead of adding an entry per k
 
 test('higher position first: governor before vice governor, mayor before vice mayor before councilors', async ({ page }) => {
   await page.goto('/')
+  await toggle(page, 'provincial').click()
   const names = (key: string) => group(page, key).locator('h4').allTextContents()
   expect(await names('provincial')).toEqual(['Dual Term Person', 'Test Governor', 'Aaron Test Vice Governor'])
   await toggle(page, 'lgu:1001301000').click()

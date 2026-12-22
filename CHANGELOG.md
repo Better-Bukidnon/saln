@@ -19,6 +19,24 @@ Steps for each update:
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-22
+
+### Added
+- Portraits on official cards and profiles: the four sitting House representatives, former governor and representative Jose Maria Zubiri Jr. and former Valencia City mayor Azucena Huervas. Each profile credits the photo's source and licence. Everyone else shows an initials tile.
+- Featured row with the governor and vice governor above the directory (hidden while a filter is active).
+- Header strip, "Submit SALN Data" button and links to related sites; coverage note on the home page.
+
+### Changed
+- Redesigned to follow the current [SALN Tracker PH](https://saln.bettergov.ph/): full-width blue mastheads, square ruled cards in a grid, navy footer, Inter body text with Figtree headings and JetBrains Mono labels. The BetterBukidnon palette is kept.
+- The House of Representatives group is open by default; Provincial Heads is collapsed because both are in the featured row.
+- The help banner on the home page moved below the directory.
+
+### Fixed
+- Typing quickly in the search box no longer drops letters.
+
+### Removed
+- Entrance animations on cards, groups and page banners.
+
 ## [0.4.1] - 2026-11-05
 
 ### Changed

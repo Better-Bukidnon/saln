@@ -31,8 +31,10 @@ describe('Tailwind theme tokens (BetterBukidnon main-site palette)', () => {
     expect(css).not.toContain('scale-up')
   })
 
-  it('uses the self-hosted Figtree variable font', () => {
-    expect(css).toMatch(/--font-sans:\s*"figtree variable"/)
+  it('uses self-hosted Inter, Figtree and JetBrains Mono', () => {
+    expect(css).toMatch(/--font-sans:\s*"inter variable"/)
+    expect(css).toMatch(/--font-display:\s*"figtree variable"/)
+    expect(css).toMatch(/--font-mono:\s*"jetbrains mono variable"/)
     // the inline SVG data URI carries an xmlns string that is not a request
     expect(css.replaceAll('http://www.w3.org/2000/svg', '')).not.toMatch(/googleapis|gstatic|https?:\/\//)
   })

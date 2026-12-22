@@ -65,8 +65,8 @@ test('body font is Inter, self-hosted', async ({ page }) => {
   })
   await page.goto('/')
   await page.evaluate(() => document.fonts.ready)
-  expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toMatch(/^"?Figtree/)
-  expect(await page.evaluate(() => document.fonts.check('16px "Figtree Variable"'))).toBe(true)
+  expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toMatch(/^"?Inter/)
+  expect(await page.evaluate(() => document.fonts.check('16px "Inter Variable"'))).toBe(true)
   expect(external).toEqual([])
 })
 
@@ -86,9 +86,8 @@ test('text contrast meets WCAG AA on the badge, empty state and primary button',
   await page.goto('/')
   await page.locator('[data-testid="unverified-badge"]').first().waitFor()
   expect(await contrastOf(page, '[data-testid="unverified-badge"]')).toBeGreaterThanOrEqual(4.5)
-  const heroStops = ['rgb(0, 50, 160)', 'rgb(0, 33, 112)'] // both ends of from-primary-500 to-primary-700
-  // the hashtag pill is white at 10% over the gradient: blend of each end
-  expect(await contrastOf(page, '[data-testid="hero-hashtags"]', ['rgb(26, 71, 170)', 'rgb(26, 55, 126)'])).toBeGreaterThanOrEqual(4.5)
+  const heroStops = ['rgb(0, 50, 160)'] // the flat primary-500 masthead
+  expect(await contrastOf(page, '[data-testid="hero-hashtags"]', heroStops)).toBeGreaterThanOrEqual(4.5)
   for (const sel of ['[data-testid="hero-title"]', '[data-testid="hero-summary"]']) {
     expect(await contrastOf(page, sel, heroStops), sel).toBeGreaterThanOrEqual(4.5)
   }
@@ -221,10 +220,10 @@ test('footer has four sections, the disclaimer once, and readable links on the d
     const n = await page.locator(a).count()
     for (let i = 0; i < n; i++) {
       await page.locator(a).nth(i).evaluate((e, k) => e.setAttribute('data-fc', String(k)), `${sel}-${i}`)
-      expect(await contrastOf(page, `[data-fc="${sel}-${i}"]`, ['rgb(26, 26, 26)', 'rgb(17, 17, 17)']), `${sel}-${i}`).toBeGreaterThanOrEqual(4.5)
+      expect(await contrastOf(page, `[data-fc="${sel}-${i}"]`, ['rgb(0, 16, 56)']), `${sel}-${i}`).toBeGreaterThanOrEqual(4.5)
     }
   }
-  expect(await contrastOf(page, 'footer [role="note"]', ['rgb(26, 26, 26)', 'rgb(17, 17, 17)'])).toBeGreaterThanOrEqual(4.5)
+  expect(await contrastOf(page, 'footer [role="note"]', ['rgb(0, 16, 56)'])).toBeGreaterThanOrEqual(4.5)
 })
 
 test('footer links are at least 44px tall on mobile', async ({ page }) => {
@@ -285,7 +284,7 @@ test('Contact Us offers the default mail app, web mail and copy, so it works wit
 
 test('banner text and buttons on the blue meet AA', async ({ page }) => {
   await page.goto('/')
-  const stops = ['rgb(0, 50, 160)', 'rgb(0, 33, 112)']
+  const stops = ['rgb(0, 50, 160)']
   const banner = '[aria-labelledby="help-banner-title"]'
   expect(await contrastOf(page, `${banner} h3`, stops)).toBeGreaterThanOrEqual(4.5)
   expect(await contrastOf(page, `${banner} > div p:nth-of-type(1)`, stops)).toBeGreaterThanOrEqual(4.5)
@@ -375,6 +374,6 @@ test('footer partner logo is 54px tall and every footer text is AA on the dark b
   const h = await page.locator('footer img[src="/bettergov-footer.svg"]').evaluate((e) => e.getBoundingClientRect().height)
   expect(Math.round(h)).toBe(54)
   for (const sel of ['footer h2', '[data-testid="footer-bottom"] span', '[data-testid="footer-brand"] p']) {
-    expect(await contrastOf(page, sel, ['rgb(26, 26, 26)', 'rgb(17, 17, 17)']), sel).toBeGreaterThanOrEqual(4.5)
+    expect(await contrastOf(page, sel, ['rgb(0, 16, 56)']), sel).toBeGreaterThanOrEqual(4.5)
   }
 })

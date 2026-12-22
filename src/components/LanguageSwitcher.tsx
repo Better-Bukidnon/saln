@@ -72,7 +72,7 @@ export default function LanguageSwitcher() {
             setOpen(true)
           }
         }}
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-primary-400 bg-primary-50 px-3.5 type-label font-bold text-primary-500 transition-colors hover:bg-primary-100"
+        className="inline-flex min-h-11 items-center gap-1.5 border border-primary-400 bg-primary-50 px-3.5 type-label font-bold text-primary-500 transition-colors hover:bg-primary-100"
       >
         <svg {...icon}>
           <circle cx="12" cy="12" r="10" />
@@ -104,7 +104,7 @@ export default function LanguageSwitcher() {
               setLang(l)
               close(true)
             }}
-            className={`flex min-h-12 w-full items-center whitespace-nowrap rounded-full px-5 text-left type-control transition-colors ${l === lang ? 'bg-primary-500 font-bold text-white hover:bg-primary-600' : 'font-medium text-ink hover:bg-primary-50'}`}
+            className={`flex min-h-12 w-full items-center whitespace-nowrap px-5 text-left type-control transition-colors ${l === lang ? 'bg-primary-500 font-bold text-white hover:bg-primary-600' : 'font-medium text-ink hover:bg-primary-50'}`}
           >
             {LANG_NAMES[l]}
           </button>
